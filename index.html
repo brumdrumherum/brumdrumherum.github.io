@@ -1058,6 +1058,18 @@ async function seedExamples(){
     }
     saveLocal();
   }
+  /* Einmalig: frühere Beispielstrecke «Bremgarten → Wohlen» aus bestehenden Installationen entfernen. */
+  if(!S.dropBremgarten){
+    S.dropBremgarten = true;
+    const gone = S.routes.filter(q=>q.name===LEGACY_SEEDS.bremgarten);
+    if(gone.length){
+      S.routes = S.routes.filter(q=>q.name!==LEGACY_SEEDS.bremgarten);
+      gone.forEach(q=>{ delete checkRes[q.id]; delete matches[q.id]; });
+      if(gone.some(q=>q.notify)) pushSync();
+      if(view.name==="home") render();
+    }
+    saveLocal();
+  }
   const todo = EXAMPLES.filter(x=>!S.seedKeys.includes(x.key));
   if(!todo.length) return;
   try{
